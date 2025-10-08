@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Tournament Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="tournament-header">
+            <h1 class="tournament-title">🔥 Free Fire Tournament Registration</h1>
+            <div class="tournament-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Entry Fee</span>
+                    <span class="stat-value">₹99</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Prize Pool</span>
+                    <span class="stat-value">₹4,000</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Registered</span>
+                    <span class="stat-value" id="registeredCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tournament Info Section -->
+        <section class="tournament-info" id="tournamentInfo">
+            <div class="info-card">
+                <h2>Tournament Details</h2>
+                <ul class="info-list">
+                    <li>🎮 Entry Fee: ₹99 per player</li>
+                    <li>🏆 Total Prize Pool: ₹4,000</li>
+                    <li>📱 Updates via <a href="#">WhatsApp</a></li>
+                    <li>⚡ Fast registration process</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section class="registration-section" id="registrationSection">
+            <div class="form-container">
+                <h2 class="form-title">Register Now</h2>
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-group">
+                        <label for="playerName" class="form-label">Player Name</label>
+                        <input type="text" id="playerName" name="playerName" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobileNumber" class="form-label">Mobile Number</label>
+                        <input type="tel" id="mobileNumber" name="mobileNumber" class="form-control" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="uid" class="form-label">Free Fire UID</label>
+                        <input type="text" id="uid" name="uid" class="form-control" placeholder="Your Free Fire UID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username (In-Game)</label>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Your in-game username" required>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full-width register-btn">
+                        Register Now (₹99) 🔥
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Success Message (Hidden by default) -->
+        <section class="success-section hidden" id="successSection">
+            <div class="success-card">
+                <div class="success-icon">✅</div>
+                <h2 class="success-title">Registration Successful!</h2>
+                <p class="success-message">
+                    Tournament timing and match details will be shared on WhatsApp soon. 
+                    Please keep your phone handy.
+                    here's our WhatsApp group link: <a href="#">Join WhatsApp Group</a>
+                </p>
+                <div class="success-actions">
+                    <button type="button" class="btn btn--secondary" id="registerAnotherBtn">
+                        Register Another Player
+                    </button>
+                    <button type="button" class="btn btn--outline" id="viewRegistrationsBtn">
+                        View All Registrations
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registered Players List (Hidden by default) -->
+        <section class="players-section hidden" id="playersSection">
+            <div class="players-container">
+                <h2 class="players-title">Registered Players</h2>
+                <div id="playersList" class="players-list"></div>
+                <div class="players-actions">
+                    <button type="button" class="btn btn--outline" id="backToFormBtn">
+                        Back to Registration
+                    </button>
+                    <button type="button" class="btn btn--secondary" id="registerFromListBtn">
+                        Register New Player
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="tournament-footer">
+            <p>🎮 All tournament updates will be sent via <a href="">WhatsApp</a>📱</p>
+        </footer>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h3>Confirm Registration</h3>
+            <p>Are you sure you want to register for the tournament with entry fee ₹99?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn--outline" id="cancelRegistration">
+                    Cancel
+                </button>
+                <button type="button" class="btn btn--primary" id="confirmRegistration">
+                    Confirm Registration (₹99)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
